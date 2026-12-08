@@ -1,3 +1,4 @@
+
 #IMPORTS
 import streamlit as st
 from pypdf import PdfReader
@@ -89,10 +90,10 @@ st.sidebar.title("Exam-Pilot")
 st.sidebar.markdown("---")
 
 st.sidebar.subheader("Features")
-
-st.sidebar.write("Summary")
-st.sidebar.write("Important Topics")
-st.sidebar.write("Quiz")
+st.sidebar.write("View Notes")
+st.sidebar.write("Generate Summary")
+st.sidebar.write("Extract Important Topics")
+st.sidebar.write("Generate MCQs")
 st.sidebar.write("Study Planner")
 
 st.sidebar.markdown("---")
