@@ -1,4 +1,3 @@
-
 #IMPORTS
 import streamlit as st
 from pypdf import PdfReader
@@ -81,23 +80,11 @@ Your AI Exam Preparation Companion
 """, unsafe_allow_html=True)
 
 st.write(
-    "AI study assistant that turns PDF notes into summaries, quizzes, and study plans."
-)
+    "AI study assistant that turns PDF notes into summaries, quizzes, and study plans.")
 
 #SIDEBAR
 st.sidebar.title("Exam-Pilot")
-
 st.sidebar.markdown("---")
-
-st.sidebar.subheader("Features")
-st.sidebar.write("View Notes")
-st.sidebar.write("Generate Summary")
-st.sidebar.write("Extract Important Topics")
-st.sidebar.write("Generate MCQs")
-st.sidebar.write("Study Planner")
-
-st.sidebar.markdown("---")
-
 st.sidebar.success("Ready to study? Upload your notes and let Exam-Pilot assit you!")
 
 #UPLOADED PDF NOTES
@@ -105,74 +92,42 @@ uploaded_file = st.file_uploader(
     "Upload PDF Notes",
     type=["pdf"]
 )
+
 #PROCESSING UPLOADED FILE
 if uploaded_file:
 
     st.success("Notes uploaded successfully!")
+    st.markdown("---")
+    col1, col2 = st.columns(2)
+    with col1:
+         st.page_link("pages/Notes.py",label="Notes")
+    with col2:
+         st.page_link("pages/Summary.py",label="Summary")
+    col3, col4 = st.columns(2)
+    with col3:
+         st.page_link("pages/Important Topics.py",label="Important Topics")
+    with col4:
+         st.page_link("pages/Quiz.py",label="Quiz")
+    col5, col6 = st.columns(2)
+    with col5:
+         st.page_link("pages/Study Plan.py",label="Study Plan")
+
 
     reader = PdfReader(uploaded_file)
     num_pages = len(reader.pages)
     st.metric(
     "Total Pages:",
     num_pages)
-
-    text = ""
-    for page in reader.pages:
-            text += page.extract_text()
-
+    
     #AVAILABLE ACTIONS        
     st.markdown("---")
     st.subheader("Available Actions")
 
-    #VIEW NOTES
-    if st.button("View Notes"):
-            st.text_area(
-                "Extracted Notes",
-                text,
-                height=500)
-            
-    #GENERATE SUMMARY
-    if st.button("Generate Summary"):
-        with st.spinner("Generating summary..."):
-            response = model.generate_content(f"Summarize these study notes:\n{text[:1500]}")
-            st.subheader("Summary")
-            st.write(response.text)
-
-    #EXTRACT IMPORTANT TOPICS    
-    if st.button("Extract Important Topics"):
-        with st.spinner("Finding important topics..."):
-            response = model.generate_content(f"""
-            From these study notes,
-            identify the 10 most important
-            exam topics.
-            {text[:1500]}
-            """)
-            st.subheader("Important Topics")
-            st.write(response.text)
-
-    #GENERATE MCQs        
-    if st.button("Generate MCQs"):
-        with st.spinner("Creating MCQs..."):
-             response = model.generate_content(f"""
-             Generate 3 multiple choice questions.
-             IMPORTANT:
-             Format EXACTLY like this:
-             Question: What is DBMS?
-             A) Option A
-             B) Option B
-             C) Option C
-             D) Option D
-             Answer: B
-             ------------------
-             Question: Next Question
-             A) ...
-             B) ...
-             C) ...
-             D) ...
-             Answer: A
-             Generate ONLY in this format.
-             {text[:1500]}""")
-
-             st.text(response.text)
-
-    
+    text = ""
+    for page in reader.pages:
+            text += page.extract_text()
+    st.session_state["Notes"] = text
+    st.session_state["Summary"] = text
+    st.session_state["Important Topics"] = text
+    st.session_state["Quiz"] = text
+    st.session_state["Study Plan"] = text      
