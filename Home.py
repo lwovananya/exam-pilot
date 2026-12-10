@@ -79,8 +79,26 @@ Your AI Exam Preparation Companion
 </h4>
 """, unsafe_allow_html=True)
 
-st.write(
-    "AI study assistant that turns PDF notes into summaries, quizzes, and study plans.")
+st.markdown("""
+<div style="
+background-color:#ffe6f2;
+padding:20px;
+border-radius:15px;
+text-align:center;
+">
+
+<h3 style="color:#ff4fa3;">
+Welcome to Exam-Pilot
+</h3>
+
+<p style="color:#444;">
+Upload your notes and let we'll help you with:
+<br><br>
+Summaries • Important Topics • Quiz Practice • Study Plans
+</p>
+
+</div>
+""", unsafe_allow_html=True)
 
 #SIDEBAR
 st.sidebar.title("Exam-Pilot")
@@ -95,8 +113,11 @@ uploaded_file = st.file_uploader(
 
 #PROCESSING UPLOADED FILE
 if uploaded_file:
-
     st.success("Notes uploaded successfully!")
+    st.markdown("---")
+
+    #AVAILABLE ACTIONS  
+    st.subheader("Available Actions")      
     st.markdown("---")
     col1, col2 = st.columns(2)
     with col1:
@@ -112,17 +133,14 @@ if uploaded_file:
     with col5:
          st.page_link("pages/Study Plan.py",label="Study Plan")
 
-
+    #PAGE NUMBER
     reader = PdfReader(uploaded_file)
     num_pages = len(reader.pages)
     st.metric(
     "Total Pages:",
     num_pages)
-    
-    #AVAILABLE ACTIONS        
-    st.markdown("---")
-    st.subheader("Available Actions")
 
+    #SESSION STATES
     text = ""
     for page in reader.pages:
             text += page.extract_text()
